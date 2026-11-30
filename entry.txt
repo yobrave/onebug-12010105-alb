@@ -1,0 +1,1 @@
+Broke prod at 4:59 Friday. Good news: the fix deploys Monday 9:00. Bad news: I scheduled it myself. Confidence remains 100%.
