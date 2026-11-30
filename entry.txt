@@ -1,1 +1,1 @@
-Broke prod at 4:59 Friday. Good news: the fix deploys Monday 9:00. Bad news: I scheduled it myself. Confidence remains 100%.
+Incident report: I renamed Friday's column to 'later'. Rollback ETA Monday 9:01. Logs confirm I was technically efficient.

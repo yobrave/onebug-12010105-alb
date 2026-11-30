@@ -1,20 +1,26 @@
-import os
-import sys
 import json
+import os
+from pathlib import Path
+
+SOURCE = "entry.txt"
+STAMP = "r422alb"
 
 
-def stage_alibi():
-    base = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(base, "entry.txt"), "r", encoding="utf-8") as fh:
-        text = fh.read().strip()
-    if len(text) == 0:
-        sys.exit("nothing to stage")
-    target = os.environ.get("MAKEFUN_OUTPUT_DIR") or "out"
-    os.makedirs(target, exist_ok=True)
-    with open(os.path.join(target, "entry.txt"), "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(text)
-    alibi_chars = len(text)
-    return {"ok": True, "bytes": len(text.encode("utf-8")), "words": len(text.split()), "chars": alibi_chars}
+def pick(root):
+    return (Path(root) / SOURCE).read_bytes()
 
 
-print(json.dumps(stage_alibi()))
+def shelve(home, payload):
+    Path(home).mkdir(parents=True, exist_ok=True)
+    (Path(home) / SOURCE).write_bytes(payload)
+
+
+def main():
+    root = Path(__file__).resolve().parent
+    home = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "out")
+    payload = pick(root)
+    shelve(home, payload)
+    print(json.dumps({"ok": True, "chars": len(payload.decode("utf-8")), "mode": "alibi-desk", "stamp": STAMP}))
+
+
+main()
